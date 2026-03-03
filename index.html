@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味算术 - 儿童数学学习</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 选择题目数量弹窗 -->
+        <div id="question-count-modal" class="modal">
+            <div class="modal-content" style="max-width: 400px; text-align: center;">
+                <div class="modal-header">
+                    <h3>📝 选择题目数量</h3>
+                </div>
+                <div style="padding: 30px;">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <button class="action-btn" onclick="selectQuestionCount(5)">5 题</button>
+                        <button class="action-btn" onclick="selectQuestionCount(10)">10 题</button>
+                        <button class="action-btn" onclick="selectQuestionCount(20)">20 题</button>
+                        <button class="action-btn" onclick="selectQuestionCount(30)">30 题</button>
+                    </div>
+                    <button class="action-btn restart" onclick="closeModal('question-count-modal')">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="result-page" class="page">
+            <div class="result-container">
+                <div class="header">
+                    <h1>🎉 练习完成！</h1>
+                </div>
+                <div class="result-content">
+                    <div class="result-score">
+                        <div class="score-circle">
+                            <div class="score-number" id="final-score">0</div>
+                            <div class="score-label">正确率</div>
+                        </div>
+                    </div>
+                    <div class="result-stats">
+                        <div class="stat-box correct">
+                            <div class="stat-icon">✓</div>
+                            <div class="stat-value" id="final-correct">0</div>
+                            <div class="stat-label">正确</div>
+                        </div>
+                        <div class="stat-box wrong">
+                            <div class="stat-icon">✗</div>
+                            <div class="stat-value" id="final-wrong">0</div>
+                            <div class="stat-label">错误</div>
+                        </div>
+                        <div class="stat-box time">
+                            <div class="stat-icon">⏱</div>
+                            <div class="stat-value" id="final-time">00:00</div>
+                            <div class="stat-label">用时</div>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="menu-btn" id="review-wrong-btn" onclick="reviewWrongQuestions()" style="display: none;">
+                            <div class="icon">❌</div>
+                            <div class="title">错题回顾</div>
+                        </button>
+                        <button class="menu-btn" onclick="restartSamePractice()">
+                            <div class="icon">🔄</div>
+                            <div class="title">再来一次</div>
+                        </button>
+                        <button class="menu-btn" onclick="goHome()">
+                            <div class="icon">🏠</div>
+                            <div class="title">返回首页</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 首页导航 -->
+        <div id="home-page" class="page active">
+            <div class="header">
+                <h1>🎮 趣味算术</h1>
+                <p class="subtitle">快乐学数学</p>
+            </div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startPractice('decomposition')">
+                    <div class="icon">🌳</div>
+                    <div class="title">数字分解</div>
+                    <div class="desc">学习10以内数字的分解</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('composition')">
+                    <div class="icon">🔗</div>
+                    <div class="title">数字合并</div>
+                    <div class="desc">学习10以内数字的合并</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('within10-add')">
+                    <div class="icon">➕</div>
+                    <div class="title">十以内加法</div>
+                    <div class="desc">练习10以内加法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('within10-sub')">
+                    <div class="icon">➖</div>
+                    <div class="title">十以内减法</div>
+                    <div class="desc">练习10以内减法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('within10-mixed')">
+                    <div class="icon">🔀</div>
+                    <div class="title">十以内加减混合</div>
+                    <div class="desc">练习10以内加减法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('within20-add')">
+                    <div class="icon">➕</div>
+                    <div class="title">二十以内加法</div>
+                    <div class="desc">练习20以内加法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('within20-sub')">
+                    <div class="icon">➖</div>
+                    <div class="title">二十以内减法</div>
+                    <div class="desc">练习20以内减法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('within20-mixed')">
+                    <div class="icon">🔀</div>
+                    <div class="title">二十以内加减混合</div>
+                    <div class="desc">练习20以内加减法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('make-ten')">
+                    <div class="icon">💡</div>
+                    <div class="title">凑十法</div>
+                    <div class="desc">学习凑十法加法</div>
+                </button>
+                <button class="menu-btn" onclick="startPractice('break-ten')">
+                    <div class="icon">🔨</div>
+                    <div class="title">破十法</div>
+                    <div class="desc">学习破十法减法</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 练习页面 -->
+        <div id="practice-page" class="page">
+            <div class="practice-header">
+                <button class="back-btn" onclick="goHome()">← 返回</button>
+                <h2 id="practice-title"></h2>
+                <div class="stats">
+                    <span class="stat-item progress" id="progress-display">1/10</span>
+                    <span class="stat-item">✓ <span id="correct-count">0</span></span>
+                    <span class="stat-item error">✗ <span id="wrong-count">0</span></span>
+                    <span class="stat-item time">⏱ <span id="timer">00:00</span></span>
+                </div>
+            </div>
+
+            <div id="instruction-box" class="instruction-box"></div>
+
+            <div id="question-area" class="question-area"></div>
+
+            <div id="answer-buttons" class="answer-buttons"></div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <div class="action-buttons">
+                <button class="action-btn" onclick="regenerateQuestion()">🔄 换一题</button>
+                <button class="action-btn" onclick="showHistory()">📝 答题记录</button>
+                <button class="action-btn" onclick="showWrongReview()">❌ 错题回顾</button>
+                <button class="action-btn restart" onclick="restartPractice()">🔄 重新开始</button>
+            </div>
+        </div>
+
+        <!-- 凑十法破十法说明页 -->
+        <div id="tutorial-page" class="page">
+            <div class="practice-header">
+                <button class="back-btn" onclick="goHome()">← 返回</button>
+                <h2>💡 凑十法</h2>
+            </div>
+            <div class="tutorial-content">
+                <div class="tutorial-section">
+                    <h3>💡 凑十法（加法）</h3>
+                    <div class="tutorial-box">
+                        <p><strong>方法：</strong>把一个数拆开，和另一个数凑成10，再加上剩下的数</p>
+                        <div class="example">
+                            <p class="example-title">例子：8 + 5 = ?</p>
+                            <div class="tree-diagram">
+                                <div class="tree-row">
+                                    <div class="tree-node result">13</div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-branch"></div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-node">10</div>
+                                    <div class="tree-node">3</div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-branch"></div>
+                                    <div class="tree-branch"></div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-node">8</div>
+                                    <div class="tree-node">2</div>
+                                    <div class="tree-node">3</div>
+                                </div>
+                            </div>
+                            <p class="step"><strong>步骤：</strong></p>
+                            <p>① 把 5 拆成 2 和 3</p>
+                            <p>② 8 + 2 = 10 （凑成十）</p>
+                            <p>③ 10 + 3 = 13</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="start-practice-btn" onclick="startMakeTenPractice()">开始凑十法练习 →</button>
+            </div>
+        </div>
+
+        <!-- 破十法教程页面 -->
+        <div id="break-tutorial-page" class="page">
+            <div class="practice-header">
+                <button class="back-btn" onclick="goHome()">← 返回</button>
+                <h2>🔨 破十法</h2>
+            </div>
+            <div class="tutorial-content">
+                <div class="tutorial-section">
+                    <h3>🔨 破十法（减法）</h3>
+                    <div class="tutorial-box">
+                        <p><strong>方法：</strong>把十几的数拆成10和几，用10减，再加回剩下的数</p>
+                        <div class="example">
+                            <p class="example-title">例子：15 - 8 = ?</p>
+                            <div class="tree-diagram">
+                                <div class="tree-row">
+                                    <div class="tree-node result">7</div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-branch"></div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-node">2</div>
+                                    <div class="tree-node">5</div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-branch"></div>
+                                    <div class="tree-branch"></div>
+                                </div>
+                                <div class="tree-row">
+                                    <div class="tree-node">10</div>
+                                    <div class="tree-node">8</div>
+                                    <div class="tree-node">5</div>
+                                </div>
+                            </div>
+                            <p class="step"><strong>步骤：</strong></p>
+                            <p>① 把 15 拆成 10 和 5</p>
+                            <p>② 10 - 8 = 2 （破了十）</p>
+                            <p>③ 2 + 5 = 7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="start-practice-btn" onclick="startBreakTenPractice()">开始破十法练习 →</button>
+            </div>
+        </div>
+
+        <!-- 答题记录弹窗 -->
+        <div id="history-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📝 答题记录</h3>
+                    <button class="close-btn" onclick="closeModal('history-modal')">×</button>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </div>
+
+        <!-- 错题回顾弹窗 -->
+        <div id="review-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>❌ 错题回顾</h3>
+                    <button class="close-btn" onclick="closeModal('review-modal')">×</button>
+                </div>
+                <div id="review-list" class="review-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
